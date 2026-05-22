@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Tutorial</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #333;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 20px;
+    }
+    h2 {
+      color: #4CAF50;
+    }
+    .example {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ddd;
+      margin-top: 20px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    button {
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+
+  <script>
+    function validateForm() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let error = "";
+
+      if (name === "") {
+        error += "Name is required\n";
+      }
+
+      if (email === "") {
+        error += "Email is required\n";
+      } else if (!email.includes("@")) {
+        error += "Enter a valid email\n";
+      }
+
+      if (error !== "") {
+        alert(error);
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to the CSS Tutorial</h1>
+    <p>Learn how to style your web pages with CSS</p>
+  </header>
+
+  <nav>
+    <a href="#intro">Introduction</a>
+    <a href="#syntax">CSS Syntax</a>
+    <a href="#example">Examples</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="intro">
+    <h2>Introduction to CSS</h2>
+    <p>CSS (Cascading Style Sheets) is used to style and layout web pages.</p>
+  </section>
+
+  <section id="syntax">
+    <h2>CSS Syntax</h2>
+    <div class="example">
+      <pre>
+selector {
+  property: value;
+}
+      </pre>
+    </div>
+  </section>
+
+  <section id="example">
+    <h2>Example</h2>
+    <div class="example">
+      <pre>
+p {
+  color: blue;
+  font-size: 16px;
+}
+      </pre>
+    </div>
+  </section>
+
+  <!-- NEW SECTION WITH VALIDATION -->
+  <section id="contact">
+    <h2>Contact Form</h2>
+    <form onsubmit="return validateForm()">
+      <label>Name:</label>
+      <input type="text" id="name">
+
+      <label>Email:</label>
+      <input type="text" id="email">
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 CSS Tutorial Page</p>
+  </footer>
+</body>
+</html>
